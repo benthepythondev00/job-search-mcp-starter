@@ -1,0 +1,65 @@
+{
+  "aid": "benthepythondev:job-search-mcp",
+  "name": "Job Search MCP API",
+  "description": "Hosted stateless Streamable HTTP MCP server and zero-dependency Python CLI for individual job search: searches 7 remote job boards with country-checked remote eligibility (eligible_from, remote_scope, eligible_locations, eligibility_evidence, exclude_hybrid, visa_sponsorship_only) plus Germany's federal Arbeitsagentur Jobsuche board. Four read-only tools: search_remote_jobs, search_german_jobs, get_german_job_details and search_all_jobs. Free tier 50 calls/month, Individual $5/month for 500 calls, Power $9/month for 2,000 calls.",
+  "url": "https://raw.githubusercontent.com/benthepythondev00/job-search-mcp-starter/main/apis.json",
+  "created": "2026-12-16",
+  "modified": "2026-12-16",
+  "specificationVersion": "0.19",
+  "tags": [
+    "Jobs",
+    "Remote Jobs",
+    "German Jobs",
+    "Arbeitsagentur",
+    "MCP",
+    "Python",
+    "OpenAPI"
+  ],
+  "apis": [
+    {
+      "aid": "benthepythondev:job-search-mcp",
+      "name": "Job Search MCP API",
+      "description": "Streamable HTTP MCP server at POST /mcp (JSON-RPC 2.0 initialize, tools/list, tools/call) with public GET /health. Tools: search_remote_jobs (7 remote boards, country-checked eligible_from, exclude_hybrid, visa_sponsorship_only, min_salary_usd, limit up to 30), search_german_jobs (Arbeitsagentur keywords, locations, radius_km, offer_type, work_schedules), get_german_job_details (full description and public contacts with graceful 404 fallback to the canonical arbeitsagentur.de URL) and search_all_jobs (remote plus Arbeitsagentur in one call with per-source error isolation). Free 50 calls/month; paid plans from $5/month.",
+      "humanURL": "https://mcpize.com/mcp/job-search-remote-german-jobs?utm_source=apisio&utm_medium=apis_json&utm_campaign=job_search_mcp_starter",
+      "baseURL": "https://job-search-remote-german-jobs.mcpize.run",
+      "tags": [
+        "Jobs",
+        "Remote Jobs",
+        "German Jobs",
+        "Arbeitsagentur",
+        "MCP",
+        "Job Search"
+      ],
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/job-search-mcp-starter/main/openapi-3.1.json"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://github.com/benthepythondev00/job-search-mcp-starter/blob/main/README.md"
+        },
+        {
+          "type": "GitHub",
+          "url": "https://github.com/benthepythondev00/job-search-mcp-starter"
+        },
+        {
+          "type": "Postman",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/job-search-mcp-starter/main/postman_collection.json"
+        },
+        {
+          "type": "AI Skill",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/job-search-mcp-starter/main/SKILL.md"
+        },
+        {
+          "type": "LLMs",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/job-search-mcp-starter/main/llms.txt"
+        },
+        {
+          "type": "Context7",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/job-search-mcp-starter/main/context7.json"
+        }
+      ]
+    }
+  ]
+}

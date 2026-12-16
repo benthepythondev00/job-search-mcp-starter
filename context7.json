@@ -1,0 +1,27 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Job Search MCP Starter",
+  "description": "Zero-dependency Python CLI and client for the hosted Job Search MCP server: searches 7 remote job boards with country-checked remote eligibility plus Germany's federal Arbeitsagentur Jobsuche board. Exposes four read-only MCP tools over Streamable HTTP. Free 50 calls/month, $5/month Individual, $9/month Power.",
+  "excludeFolders": [
+    "changes",
+    "tests",
+    ".github",
+    "examples"
+  ],
+  "excludeFiles": [
+    "LICENSE"
+  ],
+  "rules": [
+    "The default MCP endpoint is https://job-search-remote-german-jobs.mcpize.run/mcp (MCPize gateway, Streamable HTTP). Send Authorization: Bearer <MCPize API key>. Create a key from https://mcpize.com/mcp/job-search-remote-german-jobs (Free 50 calls/month, no card; Individual $5/month 500 calls; Power $9/month 2,000 calls).",
+    "The CLI is job_search_mcp.py (Python 3.9+, standard library only). It reads the token from --token, then JOB_SEARCH_MCP_TOKEN, then MCPIZE_API_KEY. Never hardcode tokens in source or commit them.",
+    "Commands: health, tools, remote, german, details REFERENCE, all QUERY. Every command accepts --format json|table|csv, --out FILE, --url URL, --token TOKEN, --timeout SECONDS and --dry-run. --dry-run prints the JSON-RPC request without calling the server or spending a quota call.",
+    "Transport: POST /mcp with Content-Type: application/json and Accept: application/json, text/event-stream. Send JSON-RPC 2.0 initialize, then tools/list or tools/call. Responses may be application/json or text/event-stream; parse data: lines for SSE. GET /health returns {\"status\":\"healthy\"} on the origin server.",
+    "search_remote_jobs arguments: queries (1-10), platforms (arbeitnow, jobicy, himalayas, remoteok, remotive, workingnomads, weworkremotely), eligible_from (country names or ISO-2 codes), include_unclear_eligibility, exclude_hybrid, visa_sponsorship_only, min_salary_usd, salary_only, job_types, seniority_levels, exclude_keywords, company_keywords, location_keywords, posted_within_days, include_description, fields, limit (default 15, clamped 1-30). Returns jobs, count, limit, dropped_invalid_urls, sources_failed.",
+    "Every remote job row includes remote_scope (worldwide, restricted or unknown), eligible_locations, eligibility_evidence (exact employer quote), work_arrangement, visa_sponsorship, salary fields, url, application_url, url_valid and apply_url_status. Pass eligible_from=[\"DE\"] to drop restricted jobs that exclude Germany; worldwide jobs always pass.",
+    "search_german_jobs arguments: keywords, locations, radius_km (0-200, default 50), offer_type (1 Employment, 2 Self-employment, 4 Ausbildung/dual study, 34 Internship), work_schedules (vz, tz, snw, ho Homeoffice, mj Minijob), posted_within_days (0-100, default 14), include_temporary_agencies, include_description, fields, limit. Returns jobs, count, limit, dropped_invalid_urls, sources_failed.",
+    "get_german_job_details takes reference (required), fallback_summary and include_description (default true). When Arbeitsagentur returns 404 or omits detail fields it returns details_available: false, fallback_reason, the fallback_summary fields and the canonical https://www.arbeitsagentur.de/jobsuche/jobdetail/{reference} URL instead of raising.",
+    "search_all_jobs takes query (required), eligible_from, german_locations, exclude_hybrid, visa_sponsorship_only, posted_within_days, include_description, fields and limit. It returns jobs, count, remote_count, german_count, limit, dropped_invalid_urls, sources_succeeded and sources_failed; a single failed source is reported in sources_failed instead of failing the call.",
+    "Each tools/call consumes one monthly call (1 tool call = 1 call). initialize and tools/list do not consume calls. Missing or wrong tokens answer HTTP 401; quota or rate limits answer HTTP 429; invalid arguments return HTTP 200 with result.isError true and the CLI exits 1.",
+    "The full OpenAPI 3.1 contract is openapi-3.1.json and the Postman Collection v2.1 is postman_collection.json. The Python client exposes MCPClient.search_remote_jobs, search_german_jobs, get_german_job_details and search_all_jobs."
+  ]
+}

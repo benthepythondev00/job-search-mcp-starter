@@ -1,0 +1,431 @@
+{
+  "info": {
+    "name": "Job Search MCP API",
+    "description": "Remote MCP requests for the hosted Job Search MCP server: search 7 remote job boards with country-checked eligibility plus Germany's federal Arbeitsagentur Jobsuche. Set the collection variable `token` to your MCPize API key (Free tier: 50 calls/month, no card; Individual $5/month; Power $9/month). Run the matching CLI locally with `git clone https://github.com/benthepythondev00/job-search-mcp-starter && cd job-search-mcp-starter && python3 job_search_mcp.py remote --query \"python developer\" --eligible-from DE`. Live listing: https://mcpize.com/mcp/job-search-remote-german-jobs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "e62d2066-c736-52af-9924-1fea8b69a880"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://job-search-remote-german-jobs.mcpize.run",
+      "type": "string",
+      "description": "MCPize gateway base URL (free tier 50 calls/month): https://mcpize.com/mcp/job-search-remote-german-jobs"
+    },
+    {
+      "key": "originUrl",
+      "value": "https://job-search-mcp.45-81-7-108.nip.io",
+      "type": "string",
+      "description": "Self-hosted origin server; GET /health is public, tools/call needs the server bearer token"
+    },
+    {
+      "key": "token",
+      "value": "YOUR_MCPIZE_API_KEY",
+      "type": "string",
+      "description": "MCPize API key from https://mcpize.com/mcp/job-search-remote-german-jobs"
+    },
+    {
+      "key": "sampleReference",
+      "value": "00000-0000000000-TEST",
+      "type": "string",
+      "description": "Arbeitsagentur reference used for the graceful 404 fallback example"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health check (origin)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{originUrl}}/health",
+          "host": [
+            "originUrl"
+          ],
+          "path": [
+            "health"
+          ]
+        },
+        "description": "Confirm the origin server is healthy: GET https://job-search-mcp.45-81-7-108.nip.io/health returns {\"status\":\"healthy\"}."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('healthy status', () => pm.expect(body.status).to.eql('healthy'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List MCP tools",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/mcp",
+          "host": [
+            "baseUrl"
+          ],
+          "path": [
+            "mcp"
+          ]
+        },
+        "description": "MCP discovery: returns the four read-only tools and their input schemas.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/list\",\n  \"params\": {}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "function parseMcp() {\n  const text = pm.response.text().trim();\n  const ctype = (pm.response.headers.get('content-type') || '').toLowerCase();\n  if (ctype.includes('text/event-stream') || text.startsWith('event:') || text.startsWith('data:')) {\n    const blocks = text.split(/\\r?\\n\\r?\\n/);\n    for (const block of blocks) {\n      const data = block.split(/\\r?\\n/).filter(l => l.startsWith('data:')).map(l => l.slice(5).trim()).join('\\n');\n      if (!data) continue;\n      try {\n        const msg = JSON.parse(data);\n        if (msg.result || msg.error) return msg;\n      } catch (e) {}\n    }\n    throw new Error('No JSON-RPC message found in SSE response');\n  }\n  return JSON.parse(text);\n}\nfunction payloadOf(msg) {\n  const result = msg.result;\n  if (result.structuredContent) return result.structuredContent;\n  return JSON.parse(result.content[0].text);\n}\n",
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "const msg = parseMcp();",
+              "pm.test('no JSON-RPC error', () => pm.expect(msg.error).to.be.undefined);",
+              "const names = msg.result.tools.map(t => t.name).sort();",
+              "pm.test('four read-only tools are listed', () => pm.expect(names).to.eql(['get_german_job_details','search_all_jobs','search_german_jobs','search_remote_jobs']));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "search_remote_jobs (eligible from Germany)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/mcp",
+          "host": [
+            "baseUrl"
+          ],
+          "path": [
+            "mcp"
+          ]
+        },
+        "description": "Search 7 remote job boards with country-checked remote eligibility. Costs 1 call.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"search_remote_jobs\",\n    \"arguments\": {\n      \"queries\": [\n        \"python developer\"\n      ],\n      \"eligible_from\": [\n        \"DE\"\n      ],\n      \"exclude_hybrid\": true,\n      \"limit\": 2,\n      \"fields\": [\n        \"title\",\n        \"company\",\n        \"platform\",\n        \"remote_scope\",\n        \"eligible_locations\",\n        \"visa_sponsorship\",\n        \"url\"\n      ]\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "function parseMcp() {\n  const text = pm.response.text().trim();\n  const ctype = (pm.response.headers.get('content-type') || '').toLowerCase();\n  if (ctype.includes('text/event-stream') || text.startsWith('event:') || text.startsWith('data:')) {\n    const blocks = text.split(/\\r?\\n\\r?\\n/);\n    for (const block of blocks) {\n      const data = block.split(/\\r?\\n/).filter(l => l.startsWith('data:')).map(l => l.slice(5).trim()).join('\\n');\n      if (!data) continue;\n      try {\n        const msg = JSON.parse(data);\n        if (msg.result || msg.error) return msg;\n      } catch (e) {}\n    }\n    throw new Error('No JSON-RPC message found in SSE response');\n  }\n  return JSON.parse(text);\n}\nfunction payloadOf(msg) {\n  const result = msg.result;\n  if (result.structuredContent) return result.structuredContent;\n  return JSON.parse(result.content[0].text);\n}\n",
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "const msg = parseMcp();",
+              "pm.test('no JSON-RPC error', () => pm.expect(msg.error).to.be.undefined);",
+              "const result = msg.result;",
+              "pm.test('no tool error', () => pm.expect(result.isError).to.not.equal(true));",
+              "const data = payloadOf(msg);",
+              "pm.test('result shape matches RemoteJobsResult', () => {",
+              "  pm.expect(data).to.include.keys('jobs','count','limit','dropped_invalid_urls','sources_failed');",
+              "  pm.expect(data.jobs).to.be.an('array');",
+              "  pm.expect(data.count).to.eql(data.jobs.length);",
+              "  pm.expect(data.limit).to.eql(2);",
+              "});",
+              "pm.test('each remote job has a canonical link and eligibility fields', () => {",
+              "  data.jobs.forEach(job => {",
+              "    pm.expect(job).to.include.keys('title','remote_scope','eligible_locations','url');",
+              "    pm.expect(job.url).to.match(/^https:\\/\\//);",
+              "    pm.expect(['worldwide','restricted','unknown']).to.include(job.remote_scope);",
+              "  });",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "search_german_jobs (Arbeitsagentur)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/mcp",
+          "host": [
+            "baseUrl"
+          ],
+          "path": [
+            "mcp"
+          ]
+        },
+        "description": "Search Germany's federal Arbeitsagentur Jobsuche board. Costs 1 call.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"search_german_jobs\",\n    \"arguments\": {\n      \"keywords\": [\n        \"Python\"\n      ],\n      \"locations\": [\n        \"Berlin\"\n      ],\n      \"radius_km\": 50,\n      \"offer_type\": \"1\",\n      \"limit\": 2,\n      \"fields\": [\n        \"reference\",\n        \"title\",\n        \"employer\",\n        \"city\",\n        \"home_office_possible\",\n        \"url\"\n      ]\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "function parseMcp() {\n  const text = pm.response.text().trim();\n  const ctype = (pm.response.headers.get('content-type') || '').toLowerCase();\n  if (ctype.includes('text/event-stream') || text.startsWith('event:') || text.startsWith('data:')) {\n    const blocks = text.split(/\\r?\\n\\r?\\n/);\n    for (const block of blocks) {\n      const data = block.split(/\\r?\\n/).filter(l => l.startsWith('data:')).map(l => l.slice(5).trim()).join('\\n');\n      if (!data) continue;\n      try {\n        const msg = JSON.parse(data);\n        if (msg.result || msg.error) return msg;\n      } catch (e) {}\n    }\n    throw new Error('No JSON-RPC message found in SSE response');\n  }\n  return JSON.parse(text);\n}\nfunction payloadOf(msg) {\n  const result = msg.result;\n  if (result.structuredContent) return result.structuredContent;\n  return JSON.parse(result.content[0].text);\n}\n",
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "const msg = parseMcp();",
+              "pm.test('no JSON-RPC error', () => pm.expect(msg.error).to.be.undefined);",
+              "const result = msg.result;",
+              "pm.test('no tool error', () => pm.expect(result.isError).to.not.equal(true));",
+              "const data = payloadOf(msg);",
+              "pm.test('result shape matches GermanJobsResult', () => {",
+              "  pm.expect(data).to.include.keys('jobs','count','limit','dropped_invalid_urls','sources_failed');",
+              "  pm.expect(data.count).to.eql(data.jobs.length);",
+              "  pm.expect(data.limit).to.eql(2);",
+              "});",
+              "pm.test('each German job has a reference and canonical Arbeitsagentur URL', () => {",
+              "  data.jobs.forEach(job => {",
+              "    pm.expect(job.reference).to.be.a('string');",
+              "    pm.expect(job.url).to.eql('https://www.arbeitsagentur.de/jobsuche/jobdetail/' + job.reference);",
+              "  });",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "get_german_job_details (graceful 404 fallback)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/mcp",
+          "host": [
+            "baseUrl"
+          ],
+          "path": [
+            "mcp"
+          ]
+        },
+        "description": "Fetch one Arbeitsagentur reference with a graceful fallback when the detail endpoint returns 404. Costs 1 call.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"get_german_job_details\",\n    \"arguments\": {\n      \"reference\": \"{{sampleReference}}\",\n      \"fallback_summary\": {\n        \"title\": \"Contract Test Entwickler\",\n        \"employer\": \"Test GmbH\",\n        \"city\": \"Berlin\"\n      }\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "function parseMcp() {\n  const text = pm.response.text().trim();\n  const ctype = (pm.response.headers.get('content-type') || '').toLowerCase();\n  if (ctype.includes('text/event-stream') || text.startsWith('event:') || text.startsWith('data:')) {\n    const blocks = text.split(/\\r?\\n\\r?\\n/);\n    for (const block of blocks) {\n      const data = block.split(/\\r?\\n/).filter(l => l.startsWith('data:')).map(l => l.slice(5).trim()).join('\\n');\n      if (!data) continue;\n      try {\n        const msg = JSON.parse(data);\n        if (msg.result || msg.error) return msg;\n      } catch (e) {}\n    }\n    throw new Error('No JSON-RPC message found in SSE response');\n  }\n  return JSON.parse(text);\n}\nfunction payloadOf(msg) {\n  const result = msg.result;\n  if (result.structuredContent) return result.structuredContent;\n  return JSON.parse(result.content[0].text);\n}\n",
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "const msg = parseMcp();",
+              "pm.test('no JSON-RPC error', () => pm.expect(msg.error).to.be.undefined);",
+              "const result = msg.result;",
+              "pm.test('no tool error', () => pm.expect(result.isError).to.not.equal(true));",
+              "const data = payloadOf(msg);",
+              "pm.test('fallback summary is preserved', () => {",
+              "  pm.expect(data.reference).to.eql(pm.collectionVariables.get('sampleReference'));",
+              "  pm.expect(data.title).to.eql('Contract Test Entwickler');",
+              "  pm.expect(data.employer).to.eql('Test GmbH');",
+              "  pm.expect(data.city).to.eql('Berlin');",
+              "});",
+              "pm.test('canonical URL and fallback fields are always present', () => {",
+              "  pm.expect(data.url).to.eql('https://www.arbeitsagentur.de/jobsuche/jobdetail/' + pm.collectionVariables.get('sampleReference'));",
+              "  pm.expect(data.details_available).to.be.a('boolean');",
+              "  pm.expect(data).to.have.property('fallback_reason');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "search_all_jobs (remote + Arbeitsagentur)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/mcp",
+          "host": [
+            "baseUrl"
+          ],
+          "path": [
+            "mcp"
+          ]
+        },
+        "description": "Search 7 remote boards and Arbeitsagentur in one call with per-source error isolation. Costs 1 call.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"search_all_jobs\",\n    \"arguments\": {\n      \"query\": \"python developer\",\n      \"eligible_from\": [\n        \"DE\"\n      ],\n      \"german_locations\": [\n        \"Berlin\"\n      ],\n      \"limit\": 2,\n      \"fields\": [\n        \"title\",\n        \"company\",\n        \"employer\",\n        \"city\",\n        \"remote_scope\",\n        \"url\"\n      ]\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "function parseMcp() {\n  const text = pm.response.text().trim();\n  const ctype = (pm.response.headers.get('content-type') || '').toLowerCase();\n  if (ctype.includes('text/event-stream') || text.startsWith('event:') || text.startsWith('data:')) {\n    const blocks = text.split(/\\r?\\n\\r?\\n/);\n    for (const block of blocks) {\n      const data = block.split(/\\r?\\n/).filter(l => l.startsWith('data:')).map(l => l.slice(5).trim()).join('\\n');\n      if (!data) continue;\n      try {\n        const msg = JSON.parse(data);\n        if (msg.result || msg.error) return msg;\n      } catch (e) {}\n    }\n    throw new Error('No JSON-RPC message found in SSE response');\n  }\n  return JSON.parse(text);\n}\nfunction payloadOf(msg) {\n  const result = msg.result;\n  if (result.structuredContent) return result.structuredContent;\n  return JSON.parse(result.content[0].text);\n}\n",
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "const msg = parseMcp();",
+              "pm.test('no JSON-RPC error', () => pm.expect(msg.error).to.be.undefined);",
+              "const result = msg.result;",
+              "pm.test('no tool error', () => pm.expect(result.isError).to.not.equal(true));",
+              "const data = payloadOf(msg);",
+              "pm.test('result shape matches AllJobsResult', () => {",
+              "  pm.expect(data).to.include.keys('jobs','count','remote_count','german_count','limit','dropped_invalid_urls','sources_succeeded','sources_failed');",
+              "  pm.expect(data.count).to.eql(data.jobs.length);",
+              "  pm.expect(data.remote_count + data.german_count).to.eql(data.count);",
+              "  pm.expect(data.limit).to.eql(2);",
+              "});",
+              "pm.test('per-source status is reported', () => {",
+              "  pm.expect(data.sources_succeeded).to.be.an('array');",
+              "  pm.expect(data.sources_failed).to.be.an('array');",
+              "  pm.expect(data.sources_succeeded).to.include('remote_boards');",
+              "  pm.expect(data.sources_succeeded).to.include('arbeitsagentur');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "tools/call without token returns 401",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/mcp",
+          "host": [
+            "baseUrl"
+          ],
+          "path": [
+            "mcp"
+          ]
+        },
+        "description": "Authentication guard: tools/call without a Bearer token is rejected with HTTP 401.",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"search_remote_jobs\",\n    \"arguments\": {\n      \"limit\": 1\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 401 without Authorization header', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

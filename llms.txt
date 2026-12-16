@@ -1,0 +1,65 @@
+# Job Search MCP Starter
+
+> Free MIT zero-dependency Python CLI and client for the hosted Job Search MCP server: search 7 remote job boards with country-checked remote eligibility plus Germany's federal Arbeitsagentur Jobsuche board, over Streamable HTTP MCP.
+
+## Facts
+
+- Repository: https://github.com/benthepythondev00/job-search-mcp-starter
+- License: MIT, Python 3.9+, standard library only
+- Docs: https://github.com/benthepythondev00/job-search-mcp-starter/blob/main/README.md
+- Live listing and API key: https://mcpize.com/mcp/job-search-remote-german-jobs?utm_source=github_oss&utm_medium=llms_txt&utm_campaign=job_search_mcp_starter
+- MCP endpoint (Streamable HTTP): https://job-search-remote-german-jobs.mcpize.run/mcp
+- Auth: `Authorization: Bearer <MCPize API key>` (env vars `JOB_SEARCH_MCP_TOKEN` or `MCPIZE_API_KEY`)
+- Origin health: https://job-search-mcp.45-81-7-108.nip.io/health
+- Pricing: Free $0/month (50 calls, no card), Individual $5/month (500 calls), Power $9/month (2,000 calls). 1 tool call = 1 call, default 15 jobs, max 30 jobs per call, cancel anytime, no annual lock-in.
+- OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/job-search-mcp-starter/main/openapi-3.1.json
+- Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/job-search-mcp-starter/main/postman_collection.json
+- Agent Skill: https://raw.githubusercontent.com/benthepythondev00/job-search-mcp-starter/main/SKILL.md
+- Context7 config: https://raw.githubusercontent.com/benthepythondev00/job-search-mcp-starter/main/context7.json
+- APIs.io manifest: https://raw.githubusercontent.com/benthepythondev00/job-search-mcp-starter/main/apis.json
+
+## Tools
+
+- `search_remote_jobs`: 7 remote boards (Arbeitnow, Jobicy, Himalayas, RemoteOK, Remotive, Working Nomads, We Work Remotely) with country-checked remote eligibility (`eligible_from`, `remote_scope`, `eligible_locations`, `eligibility_evidence`, `exclude_hybrid`, `visa_sponsorship_only`, `min_salary_usd`, `job_types`, `seniority_levels`, `posted_within_days`, `limit`). Returns `jobs`, `count`, `limit`, `dropped_invalid_urls`, `sources_failed`.
+- `search_german_jobs`: Germany's federal Arbeitsagentur Jobsuche board by `keywords`, `locations`, `radius_km` (0-200), `offer_type` (`1` Employment, `2` Self-employment, `4` Ausbildung, `34` Internship), `work_schedules` (`vz`, `tz`, `snw`, `ho` Homeoffice, `mj` Minijob), `posted_within_days`, `limit`.
+- `get_german_job_details`: full description and public contact emails or phones for an Arbeitsagentur `reference`; returns `details_available: false`, `fallback_reason` and the canonical `https://www.arbeitsagentur.de/jobsuche/jobdetail/{reference}` URL when the public detail endpoint returns 404.
+- `search_all_jobs`: remote boards and Arbeitsagentur in one call with `remote_count`, `german_count`, `sources_succeeded` and `sources_failed`.
+
+## Commands
+
+- `python3 job_search_mcp.py health`
+- `python3 job_search_mcp.py tools`
+- `python3 job_search_mcp.py remote --query "python developer" --eligible-from DE --exclude-hybrid --limit 10`
+- `python3 job_search_mcp.py german --keyword Softwareentwickler --location Berlin --offer-type 4 --work-schedule ho`
+- `python3 job_search_mcp.py details 12336-a26f539j0456738-S --summary-json '{"title":"Senior Python Developer","employer":"BWI GmbH","city":"Berlin"}'`
+- `python3 job_search_mcp.py all "python developer" --eligible-from DE --german-location Berlin --limit 10`
+
+Add `--format json|table|csv`, `--out FILE`, `--url URL` or `--dry-run` to any command. `--dry-run` prints the JSON-RPC request without spending a call.
+
+## MCP client config
+
+```json
+{
+  "mcpServers": {
+    "job-search": {
+      "url": "https://job-search-remote-german-jobs.mcpize.run/mcp",
+      "headers": { "Authorization": "Bearer YOUR_MCPIZE_API_KEY" }
+    }
+  }
+}
+```
+
+## Verified sample result
+
+Live call on 2026-12-16 with `search_remote_jobs` (`queries=["python developer"]`, `eligible_from=["DE"]`, `exclude_hybrid=true`, `limit=1`): 1 job returned, `count: 1`, `limit: 1`, `dropped_invalid_urls: 0`, `sources_failed: []`; first row `Infrastructure Security Engineer` at `lemon.io` on `workingnomads`, `remote_scope: "restricted"`, URL `https://www.workingnomads.com/job/go/2100640/`.
+
+Live call with `search_german_jobs` (`keywords=["Python"]`, `locations=["Berlin"]`, `limit=2`): 2 jobs, first reference `12336-a26f539j0456738-S`, `BWI GmbH`, Berlin, URL `https://www.arbeitsagentur.de/jobsuche/jobdetail/12336-a26f539j0456738-S`.
+
+Live call with `search_all_jobs` (`query="python developer"`, `eligible_from=["DE"]`, `german_locations=["Berlin"]`, `limit=3`): `count: 3`, `remote_count: 2`, `german_count: 1`, `sources_succeeded: ["remote_boards", "arbeitsagentur"]`, `sources_failed: []`.
+
+## Error behaviour
+
+- Missing or wrong bearer token: HTTP 401.
+- Quota or rate limit: HTTP 429.
+- Invalid tool arguments: HTTP 200 with `result.isError: true`; the CLI prints the tool error and exits 1.
+- Server answers JSON or SSE (`text/event-stream`); the CLI parses both.

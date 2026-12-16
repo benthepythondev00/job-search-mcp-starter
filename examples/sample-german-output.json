@@ -1,0 +1,22 @@
+{
+  "jobs": [
+    {
+      "reference": "12336-a26f539j0456738-S",
+      "title": "Senior Python Developer – Microservices & Data Pipelines (m/w/d)",
+      "employer": "BWI GmbH",
+      "city": "Berlin",
+      "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/12336-a26f539j0456738-S"
+    },
+    {
+      "reference": "10001-1004159855-S",
+      "title": "Data Engineer / KI-Entwickler (m/w/d) – Geodaten & GIS",
+      "employer": "via Futuri GmbH",
+      "city": "Berlin",
+      "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1004159855-S"
+    }
+  ],
+  "count": 2,
+  "limit": 2,
+  "dropped_invalid_urls": 0,
+  "sources_failed": []
+}

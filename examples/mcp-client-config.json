@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "job-search": {
+      "url": "https://job-search-remote-german-jobs.mcpize.run/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_MCPIZE_API_KEY"
+      }
+    }
+  }
+}

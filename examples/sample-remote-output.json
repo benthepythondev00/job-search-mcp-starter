@@ -1,0 +1,27 @@
+{
+  "jobs": [
+    {
+      "title": "Infrastructure Security Engineer",
+      "company": "lemon.io",
+      "platform": "workingnomads",
+      "remote_scope": "restricted",
+      "eligible_locations": [
+        "United States",
+        "Canada",
+        "Mexico",
+        "European Union",
+        "United Kingdom",
+        "Norway",
+        "Switzerland",
+        "Iceland"
+      ],
+      "visa_sponsorship": null,
+      "salary": null,
+      "url": "https://www.workingnomads.com/job/go/2100640/"
+    }
+  ],
+  "count": 1,
+  "limit": 1,
+  "dropped_invalid_urls": 0,
+  "sources_failed": []
+}
