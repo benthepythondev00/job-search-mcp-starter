@@ -1,0 +1,43 @@
+# Job Search MCP: 원격 채용(7개 사이트) 및 독일 채용(Arbeitsagentur)
+
+> 개인 구직자를 위한 호스팅 MCP 서버: 7개 채용 사이트의 국가별 확인 원격 채용과 독일 연방고용청(Arbeitsagentur) 채용 검색을 Streamable HTTP MCP로 제공합니다.
+
+## 사실
+
+- Listing 및 API 키: https://mcpize.com/mcp/job-search-remote-german-jobs?utm_source=localization&utm_medium=llms_txt&utm_campaign=i18n_job_search_mcp&utm_content=ko
+- MCP 엔드포인트(Streamable HTTP): https://job-search-remote-german-jobs.mcpize.run/mcp
+- 인증: `Authorization: Bearer <MCPize API 키>`
+- 오리진 서버 상태: https://job-search-mcp.45-81-7-108.nip.io/health
+- 오픈 소스 스타터(MIT, Python 3.9+): https://github.com/benthepythondev00/job-search-mcp-starter
+
+## 요금
+
+무료: 월 0달러(50회, 카드 불필요), Individual: 월 5달러(500회), Power: 월 9달러(2,000회). 도구 호출 1회 = 1회, 기본 15개, 호출당 최대 30개, 언제든 해지 가능, 연간 약정 없음.
+
+## 도구
+
+- `search_remote_jobs`: `eligible_from`(국가명 또는 `DE`, `US`, `IN`, `Europe` 같은 ISO-2 코드), `exclude_hybrid`, `visa_sponsorship_only`, `min_salary_usd`, `job_types`, `seniority_levels`로 7개 원격 채용 사이트를 검색합니다. `remote_scope`(`worldwide`, `restricted`, `unknown`), `eligible_locations`, `eligibility_evidence`(고용주의 문구에서 그대로 인용한 문장)를 반환해 미국 전용 공고와 하이브리드 공고가 전 세계 검색에 섞이지 않게 합니다.
+- `search_german_jobs`: 독일 연방고용청(Arbeitsagentur)의 채용 검색을 키워드, 독일 도시 또는 우편번호, 반경(0~200km), 모집 유형(고용, 자영업, Ausbildung/듀얼 학습, 인턴십), 근무 형태(`vz`, `tz`, `snw`, `ho` 재택근무, `mj` 미니잡)로 검색합니다.
+- `get_german_job_details`: 독일 채용 참조 번호로 전체 설명과 고용주의 공개 이메일·전화번호를 가져옵니다. Arbeitsagentur가 HTTP 404를 반환하거나 상세 항목이 빠진 경우 실패하지 않고 `details_available: false`와 정규 URL `https://www.arbeitsagentur.de/jobsuche/jobdetail/{refnr}`을 반환하는 우아한 폴백을 수행합니다.
+- `search_all_jobs`: 7개 원격 채용 사이트와 Arbeitsagentur를 한 번의 호출로 병렬 검색하고 소스별 오류를 `sources_failed`로 분리해, 사이트 하나가 중단되어도 전체 검색이 실패하지 않습니다.
+
+## 설정
+
+```bash
+claude mcp add --transport http job-search https://job-search-remote-german-jobs.mcpize.run/mcp --header "Authorization: Bearer YOUR_MCPIZE_API_KEY"
+```
+
+Streamable HTTP 엔드포인트: https://job-search-remote-german-jobs.mcpize.run/mcp
+인증: `Authorization: Bearer <MCPize API key>`
+
+## 오류 동작
+
+- Bearer 토큰 누락 또는 잘못됨: HTTP 401.
+- 할당량 또는 속도 제한 도달: HTTP 429.
+- 잘못된 도구 인수: HTTP 200 및 `result.isError: true`.
+
+## 출처 표기
+
+- Live listing and API key: https://mcpize.com/mcp/job-search-remote-german-jobs?utm_source=localization&utm_medium=llms_txt&utm_campaign=i18n_job_search_mcp&utm_content=ko
+- Open-source starter (MIT): https://github.com/benthepythondev00/job-search-mcp-starter
+- Origin health: https://job-search-mcp.45-81-7-108.nip.io/health

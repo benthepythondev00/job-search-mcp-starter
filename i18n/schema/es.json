@@ -1,0 +1,70 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Job Search MCP: Empleos remotos (7 bolsas) y empleos alemanes (Arbeitsagentur)",
+  "description": "Servidor MCP alojado para buscar empleo en Claude o Cursor: 7 bolsas remotas con filtro eligibleFrom por país más Arbeitsagentur. Gratis 50 llamadas/mes, planes de 5 $ y 9 $.",
+  "serviceType": "Servidor MCP de búsqueda de empleo",
+  "url": "https://mcpize.com/mcp/job-search-remote-german-jobs?utm_source=localization&utm_medium=schema&utm_campaign=i18n_job_search_mcp&utm_content=es",
+  "inLanguage": "es",
+  "provider": {
+    "@type": "Organization",
+    "name": "Job Search MCP",
+    "url": "https://mcpize.com/mcp/job-search-remote-german-jobs"
+  },
+  "areaServed": [
+    "ES",
+    "MX",
+    "CO",
+    "AR",
+    "CL",
+    "PE"
+  ],
+  "availableLanguage": [
+    "es",
+    "en"
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Gratis",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "50 llamadas al mes, sin tarjeta de crédito",
+      "url": "https://mcpize.com/mcp/job-search-remote-german-jobs?utm_source=localization&utm_medium=schema&utm_campaign=i18n_job_search_mcp&utm_content=es",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "0",
+        "priceCurrency": "USD",
+        "unitText": "MONTH"
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "Individual",
+      "price": "5.00",
+      "priceCurrency": "USD",
+      "description": "500 llamadas al mes, cancela cuando quieras",
+      "url": "https://mcpize.com/mcp/job-search-remote-german-jobs?utm_source=localization&utm_medium=schema&utm_campaign=i18n_job_search_mcp&utm_content=es",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "5.00",
+        "priceCurrency": "USD",
+        "unitText": "MONTH"
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "Power",
+      "price": "9.00",
+      "priceCurrency": "USD",
+      "description": "2.000 llamadas al mes, cancela cuando quieras",
+      "url": "https://mcpize.com/mcp/job-search-remote-german-jobs?utm_source=localization&utm_medium=schema&utm_campaign=i18n_job_search_mcp&utm_content=es",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "9.00",
+        "priceCurrency": "USD",
+        "unitText": "MONTH"
+      }
+    }
+  ]
+}

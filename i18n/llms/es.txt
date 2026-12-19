@@ -1,0 +1,43 @@
+# Job Search MCP: Empleos remotos (7 bolsas) y empleos alemanes (Arbeitsagentur)
+
+> Servidor MCP alojado para personas que buscan empleo: empleos remotos verificados por país en 7 bolsas más la bolsa federal alemana Arbeitsagentur, sobre Streamable HTTP MCP.
+
+## Datos
+
+- Listing y clave API: https://mcpize.com/mcp/job-search-remote-german-jobs?utm_source=localization&utm_medium=llms_txt&utm_campaign=i18n_job_search_mcp&utm_content=es
+- Endpoint MCP (Streamable HTTP): https://job-search-remote-german-jobs.mcpize.run/mcp
+- Autenticación: `Authorization: Bearer <clave API de MCPize>`
+- Estado del servidor de origen: https://job-search-mcp.45-81-7-108.nip.io/health
+- Starter open source (MIT, Python 3.9+): https://github.com/benthepythondev00/job-search-mcp-starter
+
+## Precios
+
+Gratis: 0 $/mes (50 llamadas, sin tarjeta), Individual: 5 $/mes (500 llamadas), Power: 9 $/mes (2.000 llamadas). 1 llamada a herramienta = 1 llamada, 15 empleos por defecto, máximo 30 por llamada, cancela cuando quieras, sin contrato anual.
+
+## Herramientas
+
+- `search_remote_jobs`: busca en las 7 bolsas remotas con `eligible_from` (nombre de país o código ISO-2 como `DE`, `US`, `IN`, `Europe`), `exclude_hybrid`, `visa_sponsorship_only`, `min_salary_usd`, `job_types` y `seniority_levels`. Devuelve `remote_scope` (`worldwide`, `restricted`, `unknown`), `eligible_locations` y `eligibility_evidence` (la frase exacta del texto del empleador) para que las vacantes solo para EE. UU. y los puestos híbridos no entren en búsquedas mundiales.
+- `search_german_jobs`: busca en la bolsa federal alemana Arbeitsagentur Jobsuche por palabras clave, ciudades o códigos postales alemanes, radio (0 a 200 km), tipo de oferta (empleo, trabajo por cuenta propia, Ausbildung/estudios duales, prácticas) y horarios laborales (`vz`, `tz`, `snw`, `ho` Homeoffice, `mj` Minijob).
+- `get_german_job_details`: obtiene la descripción completa y los correos y teléfonos públicos del empleador para una referencia alemana. Si Arbeitsagentur devuelve HTTP 404 o faltan campos de detalle, aplica un fallback ordenado con `details_available: false` y la URL canónica `https://www.arbeitsagentur.de/jobsuche/jobdetail/{refnr}` en lugar de fallar.
+- `search_all_jobs`: busca en las 7 bolsas remotas y en Arbeitsagentur en paralelo en una sola llamada y aísla los errores por fuente en `sources_failed`, para que una bolsa caída nunca haga fallar toda la búsqueda.
+
+## Configuración
+
+```bash
+claude mcp add --transport http job-search https://job-search-remote-german-jobs.mcpize.run/mcp --header "Authorization: Bearer YOUR_MCPIZE_API_KEY"
+```
+
+Endpoint Streamable HTTP: https://job-search-remote-german-jobs.mcpize.run/mcp
+Autenticación: `Authorization: Bearer <MCPize API key>`
+
+## Comportamiento ante errores
+
+- Token Bearer ausente o incorrecto: HTTP 401.
+- Cuota o límite de velocidad alcanzado: HTTP 429.
+- Argumentos de herramienta no válidos: HTTP 200 con `result.isError: true`.
+
+## Atribución
+
+- Live listing and API key: https://mcpize.com/mcp/job-search-remote-german-jobs?utm_source=localization&utm_medium=llms_txt&utm_campaign=i18n_job_search_mcp&utm_content=es
+- Open-source starter (MIT): https://github.com/benthepythondev00/job-search-mcp-starter
+- Origin health: https://job-search-mcp.45-81-7-108.nip.io/health

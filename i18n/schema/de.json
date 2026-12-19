@@ -1,0 +1,67 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Job Search MCP: Remote-Jobs (7 Jobbörsen) & Jobs in Deutschland (Arbeitsagentur)",
+  "description": "Gehosteter MCP-Server für die Jobsuche in Claude oder Cursor: 7 Remote-Jobbörsen mit länderbasierter eligibleFrom-Prüfung plus Arbeitsagentur. Kostenlos 50 Aufrufe/Monat, 5 $ und 9 $ pro Monat.",
+  "serviceType": "MCP-Server für Jobsuche",
+  "url": "https://mcpize.com/mcp/job-search-remote-german-jobs?utm_source=localization&utm_medium=schema&utm_campaign=i18n_job_search_mcp&utm_content=de",
+  "inLanguage": "de",
+  "provider": {
+    "@type": "Organization",
+    "name": "Job Search MCP",
+    "url": "https://mcpize.com/mcp/job-search-remote-german-jobs"
+  },
+  "areaServed": [
+    "DE",
+    "AT",
+    "CH"
+  ],
+  "availableLanguage": [
+    "de",
+    "en"
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Kostenlos",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "50 Aufrufe pro Monat, keine Kreditkarte",
+      "url": "https://mcpize.com/mcp/job-search-remote-german-jobs?utm_source=localization&utm_medium=schema&utm_campaign=i18n_job_search_mcp&utm_content=de",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "0",
+        "priceCurrency": "USD",
+        "unitText": "MONTH"
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "Individual",
+      "price": "5.00",
+      "priceCurrency": "USD",
+      "description": "500 Aufrufe pro Monat, jederzeit kündbar",
+      "url": "https://mcpize.com/mcp/job-search-remote-german-jobs?utm_source=localization&utm_medium=schema&utm_campaign=i18n_job_search_mcp&utm_content=de",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "5.00",
+        "priceCurrency": "USD",
+        "unitText": "MONTH"
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "Power",
+      "price": "9.00",
+      "priceCurrency": "USD",
+      "description": "2.000 Aufrufe pro Monat, jederzeit kündbar",
+      "url": "https://mcpize.com/mcp/job-search-remote-german-jobs?utm_source=localization&utm_medium=schema&utm_campaign=i18n_job_search_mcp&utm_content=de",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "9.00",
+        "priceCurrency": "USD",
+        "unitText": "MONTH"
+      }
+    }
+  ]
+}

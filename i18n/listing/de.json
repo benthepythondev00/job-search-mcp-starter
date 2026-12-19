@@ -1,0 +1,100 @@
+{
+  "locale": "de",
+  "language_name": "Deutsch",
+  "source_locale": "en",
+  "canonical_listing_url": "https://mcpize.com/mcp/job-search-remote-german-jobs",
+  "name": "Job Search MCP: Remote-Jobs (7 Jobbörsen) & Jobs in Deutschland (Arbeitsagentur)",
+  "slug": "job-search-remote-german-jobs",
+  "category": "Data & Analytics",
+  "category_label": "Daten & Analyse",
+  "is_free": false,
+  "description": "Durchsuche remote Jobs aus 7 Jobbörsen (Arbeitnow, Jobicy, Himalayas, RemoteOK, Remotive, Working Nomads, We Work Remotely) mit länderbasierter Prüfung der Arbeitsberechtigung und die Jobsuche der deutschen Arbeitsagentur direkt in Claude oder Cursor. Filtere nach eligibleFrom, schließe Hybrid-Stellen aus und prüfe Bewerbungslinks. Kostenlos 50 Aufrufe/Monat, Tarife für 5 $ und 9 $ pro Monat, keine Jahresbindung.",
+  "seo_title": "Job Search MCP: Remote-Jobs (7 Jobbörsen) & Jobs in Deutschland (Arbeitsagentur)",
+  "seo_description": "Gehosteter MCP-Server für die Jobsuche in Claude oder Cursor: 7 Remote-Jobbörsen mit länderbasierter eligibleFrom-Prüfung plus Arbeitsagentur. Kostenlos 50 Aufrufe/Monat, 5 $ und 9 $ pro Monat.",
+  "tags": [
+    "jobsuche",
+    "remote jobs",
+    "homeoffice",
+    "arbeitsagentur",
+    "jobs deutschland",
+    "remote jobs deutschland",
+    "mcp server",
+    "claude",
+    "cursor",
+    "visumsponsoring"
+  ],
+  "keywords": [
+    "remote jobs deutschland",
+    "homeoffice jobs",
+    "arbeitsagentur jobsuche",
+    "jobsuche",
+    "mcp server jobs",
+    "claude jobsuche",
+    "cursor mcp"
+  ],
+  "endpoint_url": "https://job-search-mcp.45-81-7-108.nip.io",
+  "plans": [
+    {
+      "name": "Free",
+      "localized_name": "Kostenlos",
+      "type": "fixed",
+      "price_monthly": 0.0,
+      "price_yearly": 0.0,
+      "quota_requests": 50,
+      "quota_type": "monthly",
+      "rate_limit_value": 5,
+      "rate_limit_unit": "minute",
+      "description": "50 Aufrufe/Monat, keine Kreditkarte erforderlich. 1 Tool-Aufruf = 1 Aufruf, bis zu 30 Jobs pro Aufruf."
+    },
+    {
+      "name": "Individual",
+      "localized_name": "Individual",
+      "type": "fixed",
+      "price_monthly": 5.0,
+      "price_yearly": 0.0,
+      "quota_requests": 500,
+      "quota_type": "monthly",
+      "rate_limit_value": 20,
+      "rate_limit_unit": "minute",
+      "description": "500 Aufrufe/Monat (0,01 $/Aufruf) für aktive Stellensuche. 1 Tool-Aufruf = 1 Aufruf, maximal 30 Jobs pro Aufruf, jederzeit kündbar, keine Jahresbindung.",
+      "is_recommended": true
+    },
+    {
+      "name": "Power",
+      "localized_name": "Power",
+      "type": "fixed",
+      "price_monthly": 9.0,
+      "price_yearly": 0.0,
+      "quota_requests": 2000,
+      "quota_type": "monthly",
+      "rate_limit_value": 40,
+      "rate_limit_unit": "minute",
+      "description": "2.000 Aufrufe/Monat (0,0045 $/Aufruf) für tägliche Suchen nach mehreren Rollen und Career-Coaching-Workflows. 1 Tool-Aufruf = 1 Aufruf, maximal 30 Jobs pro Aufruf, jederzeit kündbar, keine Jahresbindung."
+    }
+  ],
+  "long_description": "Job Search MCP ist ein gehosteter Jobsuch-Server für Remote-Jobs (7 Jobbörsen) und deutsche Jobs (Arbeitsagentur), entwickelt für Stellensuchende, die in Claude, Cursor oder einem anderen MCP-Client arbeiten. Mit einer Verbindung ohne lokale Node- oder Python-Installation und ohne API-Schlüssel für die Jobbörsen durchsucht er 7 Remote-Jobbörsen (Arbeitnow, Jobicy, Himalayas, RemoteOK, Remotive, Working Nomads, We Work Remotely) mit länderbasierter Prüfung der Remote-Arbeitsberechtigung (`eligible_from`, `remote_scope`, `eligible_locations`, `eligibility_evidence`, `exclude_hybrid`, `visa_sponsorship_only`) sowie die Jobsuche der deutschen Arbeitsagentur. Die Preise sind für Einzelpersonen ausgelegt: Kostenlos (50 Aufrufe/Monat, keine Karte), Individual (5 $/Monat für 500 Aufrufe) und Power (9 $/Monat für 2.000 Aufrufe). Ein Tool-Aufruf entspricht einem Aufruf, maximal 30 Jobs pro Aufruf, jederzeit kündbar, keine Jahresbindung.\n\n**4 schlanke Tools (1 Tool-Aufruf = 1 Aufruf, standardmäßig 15 Jobs, maximal 30 Jobs, standardmäßig kompakte Ausgabe)**\n\n- `search_remote_jobs`: durchsucht alle 7 Remote-Jobbörsen mit `eligible_from` (Ländername oder ISO-2-Code wie `DE`, `US`, `IN`, `Europe`), `exclude_hybrid`, `visa_sponsorship_only`, `min_salary_usd`, `job_types` und `seniority_levels`. Liefert `remote_scope` (`worldwide`, `restricted`, `unknown`), `eligible_locations` und `eligibility_evidence` (den exakten Satz aus dem Arbeitgebertext), damit reine US-Stellen und Hybrid-Rollen nicht in weltweiten Suchen erscheinen.\n- `search_german_jobs`: durchsucht die Jobsuche der deutschen Arbeitsagentur nach Stichwörtern, deutschen Städten oder Postleitzahlen, Umkreis (0 bis 200 km), Angebotsart (Anstellung, Selbstständigkeit, Ausbildung/duales Studium, Praktikum) und Arbeitszeiten (`vz`, `tz`, `snw`, `ho` Homeoffice, `mj` Minijob).\n- `get_german_job_details`: ruft die vollständige Beschreibung sowie öffentliche Kontakt-E-Mails und Telefonnummern von Arbeitgebern zu einer deutschen Referenznummer ab. Bei HTTP 404 oder fehlenden Detailfeldern liefert das Tool einen sauberen Fallback mit `details_available: false` und der kanonischen URL `https://www.arbeitsagentur.de/jobsuche/jobdetail/{refnr}` statt eines Fehlers.\n- `search_all_jobs`: durchsucht alle 7 Remote-Jobbörsen und die Arbeitsagentur parallel in einem Aufruf und isoliert Fehler einzelner Quellen in `sources_failed`, sodass eine ausgefallene Jobbörse nie die gesamte Suche scheitern lässt.\n\n**Zuverlässigkeit aus echten Nutzerbeschwerden**\n\n- Nur kanonische Bewerbungs-URLs: nackte Startseiten von Jobbörsen (wie `https://remoteok.com/` oder `https://weworkremotely.com/remote-jobs`) werden verworfen oder markiert, statt als gültiger Bewerbungslink zurückgegeben.\n- Null-sicheres Parsing mehrerer Jobbörsen: fehlende oder null-Werte aus vorgelagerten Quellen lassen eine Suche nie abstürzen.\n- Kompakter Kontext standardmäßig: `limit` ist standardmäßig 15 (maximal 30) und `include_description` ist standardmäßig `false`, mit optionalem `fields`-Filter, damit das Kontextfenster von Claude sauber bleibt.\n\n**Einfache Tarife für Einzelpersonen, keine komplizierte Credit-Abrechnung, keine Jahresbindung**\n\n| Tarif | Preis | Aufrufe pro Monat | Abrechnung |\n|---|---|---|---|\n| Kostenlos | 0 $/Monat | 50 Aufrufe | Keine Kreditkarte erforderlich |\n| Individual | 5 $/Monat | 500 Aufrufe | 1 Tool-Aufruf = 1 Aufruf, jederzeit kündbar |\n| Power | 9 $/Monat | 2.000 Aufrufe | 1 Tool-Aufruf = 1 Aufruf, jederzeit kündbar |\n\n**Vergleich**\n\n- Gegenüber `ats-jobs` (12 bis 39 $/Monat, ATS-Index für Recruiter): `ats-jobs` indexiert Unternehmens-ATS-Portale für Recruiter, während Job Search MCP für einzelne Stellensuchende bepreist ist (0/5/9 $) und länderbezogene Remote-Bedingungen über 7 Jobbörsen sowie die deutsche Arbeitsagentur prüft.\n- Gegenüber `jobs-data-intelligence` (9 bis 29 $/Monat, 18 B2B-/ATS-Tools): `jobs-data-intelligence` richtet sich an B2B-Recruiting und Multi-ATS-Pipelines, während Job Search MCP mit 4 Tools einen fokussierten Workflow für die persönliche Jobsuche über `remote-jobs-aggregator` und `arbeitsagentur-jobs-scraper` bietet.\n- Gegenüber `livejobsearch` (9 $/Monat, 2 Tools): Job Search MCP startet bei 5 $/Monat, ergänzt explizite `eligible_from`- und `eligibility_evidence`-Prüfungen, verwirft nackte Startseitenlinks und behandelt 404-Fallbacks bei Arbeitsagentur-Details sauber.\n\n**FAQ**\n\n**Wie filtere ich Remote-Jobs nach Land in Claude?** Rufen Sie `search_remote_jobs` mit `eligible_from` als Ländername oder ISO-2-Code auf (zum Beispiel `[\"DE\"]`, `[\"IN\"]` oder `[\"Europe\"]`) und setzen Sie `exclude_hybrid: true`. Jedes Ergebnis enthält `remote_scope`, `eligible_locations` und das exakte Zitat `eligibility_evidence` aus der Stellenanzeige.\n\n**Kann ich Arbeitsagentur-Stellen inklusive Ausbildung, Minijob und Homeoffice suchen?** Ja. Rufen Sie `search_german_jobs` mit `offer_type: \"4\"` für Ausbildung oder duales Studium auf, oder `work_schedules: [\"ho\"]` für Homeoffice und `[\"mj\"]` für Minijob. Eine beliebige `reference` übergeben Sie danach an `get_german_job_details`.\n\n**Wie unterscheidet sich das von Recruiter-ATS-Servern wie ats-jobs oder jobs-data-intelligence?** Recruiter-Server kosten 9 bis 39 $/Monat und konzentrieren sich auf Unternehmens-ATS-Portale. Job Search MCP ist für Einzelpersonen bepreist (0/5/9 $) und kombiniert 7 ländergeprüfte Remote-Jobbörsen mit der deutschen Arbeitsagentur in 4 kompakten Tools.\n\n**Wie viele Jobs liefert ein Aufruf und wie aktuell sind die Daten?** Jede Suche liefert standardmäßig 15 Jobs (maximal 30) und zählt genau als 1 Aufruf, ohne komplizierte Credit-Abrechnung und ohne Jahresbindung. Jeder Aufruf fragt die Jobbörsen live ab und nutzt keinen veralteten Monatsabzug.",
+  "faq": [
+    {
+      "question": "Wie filtere ich Remote-Jobs nach Land in Claude?",
+      "answer": "Rufen Sie `search_remote_jobs` mit `eligible_from` als Ländername oder ISO-2-Code auf (zum Beispiel `[\"DE\"]`, `[\"IN\"]` oder `[\"Europe\"]`) und setzen Sie `exclude_hybrid: true`. Jedes Ergebnis enthält `remote_scope`, `eligible_locations` und das exakte Zitat `eligibility_evidence` aus der Stellenanzeige."
+    },
+    {
+      "question": "Kann ich Arbeitsagentur-Stellen inklusive Ausbildung, Minijob und Homeoffice suchen?",
+      "answer": "Ja. Rufen Sie `search_german_jobs` mit `offer_type: \"4\"` für Ausbildung oder duales Studium auf, oder `work_schedules: [\"ho\"]` für Homeoffice und `[\"mj\"]` für Minijob. Eine beliebige `reference` übergeben Sie danach an `get_german_job_details`."
+    },
+    {
+      "question": "Wie unterscheidet sich das von Recruiter-ATS-Servern wie ats-jobs oder jobs-data-intelligence?",
+      "answer": "Recruiter-Server kosten 9 bis 39 $/Monat und konzentrieren sich auf Unternehmens-ATS-Portale. Job Search MCP ist für Einzelpersonen bepreist (0/5/9 $) und kombiniert 7 ländergeprüfte Remote-Jobbörsen mit der deutschen Arbeitsagentur in 4 kompakten Tools."
+    },
+    {
+      "question": "Wie viele Jobs liefert ein Aufruf und wie aktuell sind die Daten?",
+      "answer": "Jede Suche liefert standardmäßig 15 Jobs (maximal 30) und zählt genau als 1 Aufruf, ohne komplizierte Credit-Abrechnung und ohne Jahresbindung. Jeder Aufruf fragt die Jobbörsen live ab und nutzt keinen veralteten Monatsabzug."
+    }
+  ],
+  "links": {
+    "listing": "https://mcpize.com/mcp/job-search-remote-german-jobs?utm_source=localization&utm_medium=listing&utm_campaign=i18n_job_search_mcp&utm_content=de",
+    "gateway": "https://job-search-remote-german-jobs.mcpize.run/mcp",
+    "health": "https://job-search-mcp.45-81-7-108.nip.io/health",
+    "starter_repo": "https://github.com/benthepythondev00/job-search-mcp-starter"
+  }
+}

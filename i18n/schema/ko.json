@@ -1,0 +1,65 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Job Search MCP: 원격 채용(7개 사이트) 및 독일 채용(Arbeitsagentur)",
+  "description": "Claude와 Cursor를 위한 호스팅 MCP 서버. 7개 원격 채용 사이트의 국가별 eligibleFrom 필터와 Arbeitsagentur 채용 검색 제공. 무료 월 50회, 월 5달러·9달러 요금제.",
+  "serviceType": "채용 검색 MCP 서버",
+  "url": "https://mcpize.com/mcp/job-search-remote-german-jobs?utm_source=localization&utm_medium=schema&utm_campaign=i18n_job_search_mcp&utm_content=ko",
+  "inLanguage": "ko",
+  "provider": {
+    "@type": "Organization",
+    "name": "Job Search MCP",
+    "url": "https://mcpize.com/mcp/job-search-remote-german-jobs"
+  },
+  "areaServed": [
+    "KR"
+  ],
+  "availableLanguage": [
+    "ko",
+    "en"
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "무료",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "월 50회, 신용카드 불필요",
+      "url": "https://mcpize.com/mcp/job-search-remote-german-jobs?utm_source=localization&utm_medium=schema&utm_campaign=i18n_job_search_mcp&utm_content=ko",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "0",
+        "priceCurrency": "USD",
+        "unitText": "MONTH"
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "Individual",
+      "price": "5.00",
+      "priceCurrency": "USD",
+      "description": "월 500회, 언제든 해지 가능",
+      "url": "https://mcpize.com/mcp/job-search-remote-german-jobs?utm_source=localization&utm_medium=schema&utm_campaign=i18n_job_search_mcp&utm_content=ko",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "5.00",
+        "priceCurrency": "USD",
+        "unitText": "MONTH"
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "Power",
+      "price": "9.00",
+      "priceCurrency": "USD",
+      "description": "월 2,000회, 언제든 해지 가능",
+      "url": "https://mcpize.com/mcp/job-search-remote-german-jobs?utm_source=localization&utm_medium=schema&utm_campaign=i18n_job_search_mcp&utm_content=ko",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "9.00",
+        "priceCurrency": "USD",
+        "unitText": "MONTH"
+      }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "locale": "ko",
+  "language_name": "한국어",
+  "source_locale": "en",
+  "canonical_listing_url": "https://mcpize.com/mcp/job-search-remote-german-jobs",
+  "name": "Job Search MCP: 원격 채용(7개 사이트) 및 독일 채용(Arbeitsagentur)",
+  "slug": "job-search-remote-german-jobs",
+  "category": "Data & Analytics",
+  "category_label": "데이터 및 분석",
+  "is_free": false,
+  "description": "7개 원격 채용 사이트(Arbeitnow, Jobicy, Himalayas, RemoteOK, Remotive, Working Nomads, We Work Remotely)의 국가별 원격 근무 자격을 확인하고 독일 연방고용청(Arbeitsagentur)의 채용 정보를 Claude 또는 Cursor에서 검색하세요. eligibleFrom으로 국가를 필터링하고 하이브리드 공고를 제외하며 지원 URL을 검증합니다. 무료 월 50회, 월 5달러 및 9달러 요금제, 연간 약정 없음.",
+  "seo_title": "Job Search MCP: 원격 채용(7개 사이트) 및 독일 채용(Arbeitsagentur)",
+  "seo_description": "Claude와 Cursor를 위한 호스팅 MCP 서버. 7개 원격 채용 사이트의 국가별 eligibleFrom 필터와 Arbeitsagentur 채용 검색 제공. 무료 월 50회, 월 5달러·9달러 요금제.",
+  "tags": [
+    "채용 검색",
+    "원격 채용",
+    "재택근무",
+    "독일 채용",
+    "arbeitsagentur",
+    "mcp server",
+    "claude",
+    "cursor",
+    "비자 스폰서십"
+  ],
+  "keywords": [
+    "재택근무 채용",
+    "원격 근무",
+    "독일 취업",
+    "arbeitsagentur",
+    "mcp server 채용",
+    "claude 채용 검색"
+  ],
+  "endpoint_url": "https://job-search-mcp.45-81-7-108.nip.io",
+  "plans": [
+    {
+      "name": "Free",
+      "localized_name": "무료",
+      "type": "fixed",
+      "price_monthly": 0.0,
+      "price_yearly": 0.0,
+      "quota_requests": 50,
+      "quota_type": "monthly",
+      "rate_limit_value": 5,
+      "rate_limit_unit": "minute",
+      "description": "월 50회, 신용카드 불필요. 도구 호출 1회 = 1회, 호출당 최대 30개 채용."
+    },
+    {
+      "name": "Individual",
+      "localized_name": "Individual",
+      "type": "fixed",
+      "price_monthly": 5.0,
+      "price_yearly": 0.0,
+      "quota_requests": 500,
+      "quota_type": "monthly",
+      "rate_limit_value": 20,
+      "rate_limit_unit": "minute",
+      "description": "월 500회(호출당 0.01달러)로 활발한 구직 활동에 적합. 도구 호출 1회 = 1회, 호출당 최대 30개, 언제든 해지 가능, 연간 약정 없음.",
+      "is_recommended": true
+    },
+    {
+      "name": "Power",
+      "localized_name": "Power",
+      "type": "fixed",
+      "price_monthly": 9.0,
+      "price_yearly": 0.0,
+      "quota_requests": 2000,
+      "quota_type": "monthly",
+      "rate_limit_value": 40,
+      "rate_limit_unit": "minute",
+      "description": "월 2,000회(호출당 0.0045달러)로 여러 직무를 매일 검색하거나 커리어 코칭 워크플로에 적합. 도구 호출 1회 = 1회, 호출당 최대 30개, 언제든 해지 가능, 연간 약정 없음."
+    }
+  ],
+  "long_description": "Job Search MCP는 원격 채용(7개 사이트)과 독일 채용(Arbeitsagentur)을 위한 호스팅 채용 검색 서버로, Claude, Cursor 또는 모든 MCP 클라이언트에서 구직하는 개인을 위해 만들었습니다. Node나 Python을 로컬에 설치하지 않고 채용 사이트 API 키 없이 하나의 연결로 7개 원격 채용 사이트(Arbeitnow, Jobicy, Himalayas, RemoteOK, Remotive, Working Nomads, We Work Remotely)를 국가별 원격 근무 자격(`eligible_from`, `remote_scope`, `eligible_locations`, `eligibility_evidence`, `exclude_hybrid`, `visa_sponsorship_only`)과 함께 검색하고, 독일 연방고용청(Arbeitsagentur)의 채용 검색도 이용합니다. 요금은 개인을 위한 단순한 구조입니다. 무료(월 50회, 카드 불필요), Individual(월 500회, 월 5달러), Power(월 2,000회, 월 9달러)이며, 도구 호출 1회 = 1회, 호출당 최대 30개, 언제든 해지 가능, 연간 약정이 없습니다.\n\n**4개의 간결한 도구(도구 호출 1회 = 1회, 기본 15개, 최대 30개, 기본 컴팩트 출력)**\n\n- `search_remote_jobs`: `eligible_from`(국가명 또는 `DE`, `US`, `IN`, `Europe` 같은 ISO-2 코드), `exclude_hybrid`, `visa_sponsorship_only`, `min_salary_usd`, `job_types`, `seniority_levels`로 7개 원격 채용 사이트를 검색합니다. `remote_scope`(`worldwide`, `restricted`, `unknown`), `eligible_locations`, `eligibility_evidence`(고용주의 문구에서 그대로 인용한 문장)를 반환해 미국 전용 공고와 하이브리드 공고가 전 세계 검색에 섞이지 않게 합니다.\n- `search_german_jobs`: 독일 연방고용청(Arbeitsagentur)의 채용 검색을 키워드, 독일 도시 또는 우편번호, 반경(0~200km), 모집 유형(고용, 자영업, Ausbildung/듀얼 학습, 인턴십), 근무 형태(`vz`, `tz`, `snw`, `ho` 재택근무, `mj` 미니잡)로 검색합니다.\n- `get_german_job_details`: 독일 채용 참조 번호로 전체 설명과 고용주의 공개 이메일·전화번호를 가져옵니다. Arbeitsagentur가 HTTP 404를 반환하거나 상세 항목이 빠진 경우 실패하지 않고 `details_available: false`와 정규 URL `https://www.arbeitsagentur.de/jobsuche/jobdetail/{refnr}`을 반환하는 우아한 폴백을 수행합니다.\n- `search_all_jobs`: 7개 원격 채용 사이트와 Arbeitsagentur를 한 번의 호출로 병렬 검색하고 소스별 오류를 `sources_failed`로 분리해, 사이트 하나가 중단되어도 전체 검색이 실패하지 않습니다.\n\n**실제 사용자 불만에서 만든 안정성**\n\n- 정규 지원 URL만 사용: 채용 사이트의 홈페이지만 있는 링크(`https://remoteok.com/`, `https://weworkremotely.com/remote-jobs` 등)는 유효한 지원 링크로 반환하지 않고 제외하거나 표시합니다.\n- 여러 사이트를 위한 null 안전 파싱: 상위 데이터의 누락되거나 null인 필드로 검색이 절대 중단되지 않습니다.\n- 기본 컴팩트 컨텍스트: `limit`은 기본 15(최대 30)이고 `include_description`은 기본 `false`이며, 선택적 `fields` 필터로 Claude의 컨텍스트 창을 깔끔하게 유지합니다.\n\n**개인을 위한 단순한 요금제, 복잡한 크레딧 계산 없음, 연간 약정 없음**\n\n| 요금제 | 가격 | 월간 호출 | 결제 조건 |\n|---|---|---|---|\n| 무료 | 월 0달러 | 50회 | 신용카드 불필요 |\n| Individual | 월 5달러 | 500회 | 도구 호출 1회 = 1회, 언제든 해지 가능 |\n| Power | 월 9달러 | 2,000회 | 도구 호출 1회 = 1회, 언제든 해지 가능 |\n\n**비교**\n\n- `ats-jobs`(월 12~39달러, 채용 담당자용 ATS 인덱스)와 비교: `ats-jobs`는 기업 ATS 포털을 채용 담당자용으로 인덱싱하지만, Job Search MCP는 개인 구직자를 위한 요금(0/5/9달러)으로 7개 원격 채용 사이트와 독일 Arbeitsagentur의 국가별 원격 근무 조건을 확인합니다.\n- `jobs-data-intelligence`(월 9~29달러, B2B/ATS용 18개 도구)와 비교: `jobs-data-intelligence`는 B2B 채용과 멀티 ATS 파이프라인을 대상으로 하지만, Job Search MCP는 `remote-jobs-aggregator`와 `arbeitsagentur-jobs-scraper`를 사용하는 개인 구직용 4개 도구 워크플로에 집중합니다.\n- `livejobsearch`(월 9달러, 2개 도구)와 비교: Job Search MCP는 월 5달러부터 시작하며, 명시적인 `eligible_from`과 `eligibility_evidence` 확인을 추가하고 홈페이지 링크를 제외하며 Arbeitsagentur 상세 404 폴백을 깔끔하게 처리합니다.\n\n**자주 묻는 질문**\n\n**Claude에서 국가별로 원격 채용을 필터링하려면 어떻게 하나요?** `search_remote_jobs`를 호출할 때 `eligible_from`에 국가명 또는 ISO-2 코드(예: `[\"DE\"]`, `[\"IN\"]`, `[\"Europe\"]`)를 넣고 `exclude_hybrid: true`를 설정하세요. 반환되는 각 채용에는 `remote_scope`, `eligible_locations`, 그리고 공고문의 정확한 인용인 `eligibility_evidence`가 포함됩니다.\n\n**Arbeitsagentur 채용을 Ausbildung, Minijob, Homeoffice까지 검색할 수 있나요?** 네. `search_german_jobs`에서 Ausbildung 또는 듀얼 학습은 `offer_type: \"4\"`, Homeoffice는 `work_schedules: [\"ho\"]`, Minijob은 `[\"mj\"]`로 지정한 뒤, 받은 `reference`를 `get_german_job_details`에 전달하세요.\n\n**ats-jobs나 jobs-data-intelligence 같은 채용 담당자용 ATS 서버와 무엇이 다른가요?** 채용 담당자용 서버는 월 9~39달러이고 기업 ATS 포털에 집중합니다. Job Search MCP는 개인을 위한 요금(0/5/9달러)으로 국가별로 확인된 7개 원격 채용 사이트와 독일 Arbeitsagentur를 4개의 간결한 도구로 결합합니다.\n\n**호출당 몇 개의 채용이 반환되며 데이터는 얼마나 최신인가요?** 각 검색은 기본 15개(최대 30개)의 채용을 반환하고 복잡한 크레딧 계산이나 연간 약정 없이 정확히 1회로 계산됩니다. 각 호출은 오래된 월간 스냅샷이 아니라 채용 사이트를 실시간으로 조회합니다.",
+  "faq": [
+    {
+      "question": "Claude에서 국가별로 원격 채용을 필터링하려면 어떻게 하나요?",
+      "answer": "`search_remote_jobs`를 호출할 때 `eligible_from`에 국가명 또는 ISO-2 코드(예: `[\"DE\"]`, `[\"IN\"]`, `[\"Europe\"]`)를 넣고 `exclude_hybrid: true`를 설정하세요. 반환되는 각 채용에는 `remote_scope`, `eligible_locations`, 그리고 공고문의 정확한 인용인 `eligibility_evidence`가 포함됩니다."
+    },
+    {
+      "question": "Arbeitsagentur 채용을 Ausbildung, Minijob, Homeoffice까지 검색할 수 있나요?",
+      "answer": "네. `search_german_jobs`에서 Ausbildung 또는 듀얼 학습은 `offer_type: \"4\"`, Homeoffice는 `work_schedules: [\"ho\"]`, Minijob은 `[\"mj\"]`로 지정한 뒤, 받은 `reference`를 `get_german_job_details`에 전달하세요."
+    },
+    {
+      "question": "ats-jobs나 jobs-data-intelligence 같은 채용 담당자용 ATS 서버와 무엇이 다른가요?",
+      "answer": "채용 담당자용 서버는 월 9~39달러이고 기업 ATS 포털에 집중합니다. Job Search MCP는 개인을 위한 요금(0/5/9달러)으로 국가별로 확인된 7개 원격 채용 사이트와 독일 Arbeitsagentur를 4개의 간결한 도구로 결합합니다."
+    },
+    {
+      "question": "호출당 몇 개의 채용이 반환되며 데이터는 얼마나 최신인가요?",
+      "answer": "각 검색은 기본 15개(최대 30개)의 채용을 반환하고 복잡한 크레딧 계산이나 연간 약정 없이 정확히 1회로 계산됩니다. 각 호출은 오래된 월간 스냅샷이 아니라 채용 사이트를 실시간으로 조회합니다."
+    }
+  ],
+  "links": {
+    "listing": "https://mcpize.com/mcp/job-search-remote-german-jobs?utm_source=localization&utm_medium=listing&utm_campaign=i18n_job_search_mcp&utm_content=ko",
+    "gateway": "https://job-search-remote-german-jobs.mcpize.run/mcp",
+    "health": "https://job-search-mcp.45-81-7-108.nip.io/health",
+    "starter_repo": "https://github.com/benthepythondev00/job-search-mcp-starter"
+  }
+}

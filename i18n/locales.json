@@ -1,0 +1,119 @@
+{
+  "default": "en",
+  "source_locale": "en",
+  "updated": "2026-12-19",
+  "canonical_listing_url": "https://mcpize.com/mcp/job-search-remote-german-jobs",
+  "gateway_url": "https://job-search-remote-german-jobs.mcpize.run/mcp",
+  "origin_url": "https://job-search-mcp.45-81-7-108.nip.io",
+  "locales": [
+    {
+      "code": "de",
+      "bcp47": "de",
+      "hreflang": [
+        "de",
+        "de-DE",
+        "de-AT",
+        "de-CH"
+      ],
+      "label": "Deutsch",
+      "english_label": "German",
+      "market": "Germany, Austria, Switzerland",
+      "register": "formell (Sie)",
+      "listing": "/i18n/de/listing.json",
+      "landing": "/i18n/de/landing.md",
+      "llms": "/i18n/de/llms.txt",
+      "schema": "/i18n/de/schema.json",
+      "bundle": "/i18n/de"
+    },
+    {
+      "code": "es",
+      "bcp47": "es",
+      "hreflang": [
+        "es",
+        "es-ES",
+        "es-MX",
+        "es-CO",
+        "es-AR"
+      ],
+      "label": "Español",
+      "english_label": "Spanish",
+      "market": "Spain and Latin America",
+      "register": "neutral, direct (tú/imperativo impersonal)",
+      "listing": "/i18n/es/listing.json",
+      "landing": "/i18n/es/landing.md",
+      "llms": "/i18n/es/llms.txt",
+      "schema": "/i18n/es/schema.json",
+      "bundle": "/i18n/es"
+    },
+    {
+      "code": "fr",
+      "bcp47": "fr",
+      "hreflang": [
+        "fr",
+        "fr-FR",
+        "fr-CA",
+        "fr-BE"
+      ],
+      "label": "Français",
+      "english_label": "French",
+      "market": "France, Canada, Belgium, Morocco",
+      "register": "formell (vous)",
+      "listing": "/i18n/fr/listing.json",
+      "landing": "/i18n/fr/landing.md",
+      "llms": "/i18n/fr/llms.txt",
+      "schema": "/i18n/fr/schema.json",
+      "bundle": "/i18n/fr"
+    },
+    {
+      "code": "pt-BR",
+      "bcp47": "pt-BR",
+      "hreflang": [
+        "pt-BR",
+        "pt"
+      ],
+      "label": "Português (Brasil)",
+      "english_label": "Brazilian Portuguese",
+      "market": "Brazil",
+      "register": "neutral, direct (você)",
+      "listing": "/i18n/pt-BR/listing.json",
+      "landing": "/i18n/pt-BR/landing.md",
+      "llms": "/i18n/pt-BR/llms.txt",
+      "schema": "/i18n/pt-BR/schema.json",
+      "bundle": "/i18n/pt-BR"
+    },
+    {
+      "code": "ja",
+      "bcp47": "ja",
+      "hreflang": [
+        "ja",
+        "ja-JP"
+      ],
+      "label": "日本語",
+      "english_label": "Japanese",
+      "market": "Japan",
+      "register": "polite neutral (です・ます)",
+      "listing": "/i18n/ja/listing.json",
+      "landing": "/i18n/ja/landing.md",
+      "llms": "/i18n/ja/llms.txt",
+      "schema": "/i18n/ja/schema.json",
+      "bundle": "/i18n/ja"
+    },
+    {
+      "code": "ko",
+      "bcp47": "ko",
+      "hreflang": [
+        "ko",
+        "ko-KR"
+      ],
+      "label": "한국어",
+      "english_label": "Korean",
+      "market": "South Korea",
+      "register": "polite neutral (합니다체)",
+      "listing": "/i18n/ko/listing.json",
+      "landing": "/i18n/ko/landing.md",
+      "llms": "/i18n/ko/llms.txt",
+      "schema": "/i18n/ko/schema.json",
+      "bundle": "/i18n/ko"
+    }
+  ]
+}

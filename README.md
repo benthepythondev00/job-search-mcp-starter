@@ -209,6 +209,10 @@ Yes. `search_german_jobs` accepts `offer_type: "4"` for Ausbildung or dual study
 **Which MCP clients set the bearer token header?**
 Claude Code, Claude Desktop, Cursor and any client that supports remote Streamable HTTP servers with custom headers. The [Postman collection](postman_collection.json) covers the raw JSON-RPC requests for other clients. For custom integrations, send `Accept: application/json, text/event-stream`; the server may answer with JSON or SSE, and the CLI handles both.
 
+## Localized docs
+
+Localized store listing metadata, landing copy, AI-search fact sheets and schema.org JSON-LD for German (`de`), Spanish (`es`), French (`fr`), Brazilian Portuguese (`pt-BR`), Japanese (`ja`) and Korean (`ko`) live in [`i18n/`](i18n/README.md). All six locales keep the same endpoints, tool names, plan names, prices and quotas as this English README, and every localized landing page links back to the live listing with UTM attribution. The origin server also serves the pack at `/i18n` once deployed.
+
 ## Tests and development
 
 ```bash

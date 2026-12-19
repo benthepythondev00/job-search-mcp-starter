@@ -1,0 +1,99 @@
+{
+  "locale": "fr",
+  "language_name": "Français",
+  "source_locale": "en",
+  "canonical_listing_url": "https://mcpize.com/mcp/job-search-remote-german-jobs",
+  "name": "Job Search MCP : emplois à distance (7 plateformes) et emplois allemands (Arbeitsagentur)",
+  "slug": "job-search-remote-german-jobs",
+  "category": "Data & Analytics",
+  "category_label": "Données et analyses",
+  "is_free": false,
+  "description": "Recherchez des emplois à distance vérifiés par pays sur 7 plateformes (Arbeitnow, Jobicy, Himalayas, RemoteOK, Remotive, Working Nomads, We Work Remotely) et sur le portail fédéral allemand Arbeitsagentur Jobsuche dans Claude ou Cursor. Filtrez par eligibleFrom, excluez les postes hybrides et validez les URL de candidature. Gratuit : 50 appels/mois ; forfaits à 5 $ et 9 $ par mois, sans engagement annuel.",
+  "seo_title": "Job Search MCP : emplois à distance (7 plateformes) et emplois allemands (Arbeitsagentur)",
+  "seo_description": "Serveur MCP hébergé pour la recherche d'emploi dans Claude ou Cursor : 7 plateformes distantes avec filtre eligibleFrom par pays et Arbeitsagentur. Gratuit 50 appels/mois, forfaits à 5 $ et 9 $.",
+  "tags": [
+    "recherche d'emploi",
+    "emplois à distance",
+    "télétravail",
+    "emplois en allemagne",
+    "arbeitsagentur",
+    "homeoffice",
+    "mcp server",
+    "claude",
+    "cursor",
+    "parrainage de visa"
+  ],
+  "keywords": [
+    "emplois à distance",
+    "télétravail",
+    "emplois allemagne",
+    "arbeitsagentur",
+    "mcp server emploi",
+    "claude recherche emploi"
+  ],
+  "endpoint_url": "https://job-search-mcp.45-81-7-108.nip.io",
+  "plans": [
+    {
+      "name": "Free",
+      "localized_name": "Gratuit",
+      "type": "fixed",
+      "price_monthly": 0.0,
+      "price_yearly": 0.0,
+      "quota_requests": 50,
+      "quota_type": "monthly",
+      "rate_limit_value": 5,
+      "rate_limit_unit": "minute",
+      "description": "50 appels/mois, sans carte bancaire. 1 appel d'outil = 1 appel, jusqu'à 30 emplois par appel."
+    },
+    {
+      "name": "Individual",
+      "localized_name": "Individual",
+      "type": "fixed",
+      "price_monthly": 5.0,
+      "price_yearly": 0.0,
+      "quota_requests": 500,
+      "quota_type": "monthly",
+      "rate_limit_value": 20,
+      "rate_limit_unit": "minute",
+      "description": "500 appels/mois (0,01 $/appel) pour une recherche d'emploi active. 1 appel d'outil = 1 appel, maximum 30 emplois par appel, résiliable à tout moment, sans engagement annuel.",
+      "is_recommended": true
+    },
+    {
+      "name": "Power",
+      "localized_name": "Power",
+      "type": "fixed",
+      "price_monthly": 9.0,
+      "price_yearly": 0.0,
+      "quota_requests": 2000,
+      "quota_type": "monthly",
+      "rate_limit_value": 40,
+      "rate_limit_unit": "minute",
+      "description": "2 000 appels/mois (0,0045 $/appel) pour des recherches quotidiennes sur plusieurs postes et des workflows d'accompagnement de carrière. 1 appel d'outil = 1 appel, maximum 30 emplois par appel, résiliable à tout moment, sans engagement annuel."
+    }
+  ],
+  "long_description": "Job Search MCP est un serveur de recherche d'emploi hébergé pour les emplois à distance (7 plateformes) et les emplois allemands (Arbeitsagentur), conçu pour les personnes qui cherchent un travail dans Claude, Cursor ou n'importe quel client MCP. En une seule connexion, sans installer Node ni Python en local et sans clé API des plateformes, il interroge 7 plateformes d'emploi à distance (Arbeitnow, Jobicy, Himalayas, RemoteOK, Remotive, Working Nomads, We Work Remotely) avec vérification de l'éligibilité par pays (`eligible_from`, `remote_scope`, `eligible_locations`, `eligibility_evidence`, `exclude_hybrid`, `visa_sponsorship_only`), ainsi que le portail fédéral allemand Arbeitsagentur Jobsuche. Les tarifs sont simples et pensés pour les particuliers : Gratuit (50 appels/mois, sans carte), Individual (5 $/mois pour 500 appels) et Power (9 $/mois pour 2 000 appels), avec 1 appel d'outil = 1 appel, maximum 30 emplois par appel, résiliation à tout moment et sans engagement annuel.\n\n**4 outils légers (1 appel d'outil = 1 appel, 15 emplois par défaut, maximum 30, sortie compacte par défaut)**\n\n- `search_remote_jobs`: interroge les 7 plateformes distantes avec `eligible_from` (nom de pays ou code ISO-2 comme `DE`, `US`, `IN`, `Europe`), `exclude_hybrid`, `visa_sponsorship_only`, `min_salary_usd`, `job_types` et `seniority_levels`. Renvoie `remote_scope` (`worldwide`, `restricted`, `unknown`), `eligible_locations` et `eligibility_evidence` (la phrase exacte du texte de l'employeur) pour que les postes réservés aux États-Unis et les postes hybrides n'apparaissent pas dans les recherches mondiales.\n- `search_german_jobs`: interroge le portail fédéral allemand Arbeitsagentur Jobsuche par mots-clés, villes ou codes postaux allemands, rayon (0 à 200 km), type d'offre (emploi salarié, travail indépendant, Ausbildung/études en alternance, stage) et horaires de travail (`vz`, `tz`, `snw`, `ho` Homeoffice, `mj` Minijob).\n- `get_german_job_details`: récupère la description complète ainsi que les e-mails et téléphones publics de l'employeur pour une référence allemande. Si Arbeitsagentur renvoie HTTP 404 ou omet des champs de détail, l'outil renvoie un repli propre avec `details_available: false` et l'URL canonique `https://www.arbeitsagentur.de/jobsuche/jobdetail/{refnr}` au lieu d'échouer.\n- `search_all_jobs`: interroge les 7 plateformes distantes et Arbeitsagentur en parallèle en un seul appel et isole les erreurs par source dans `sources_failed`, pour qu'une plateforme en panne ne fasse jamais échouer toute la recherche.\n\n**Fiabilité issue de plaintes réelles d'utilisateurs**\n\n- URL de candidature canoniques uniquement : les pages d'accueil génériques des plateformes (comme `https://remoteok.com/` ou `https://weworkremotely.com/remote-jobs`) sont écartées ou signalées au lieu d'être renvoyées comme liens valides.\n- Analyse multi-plateformes sûre face aux valeurs nulles : les champs manquants ou nuls en amont ne font jamais planter une recherche.\n- Contexte compact par défaut : `limit` vaut 15 par défaut (maximum 30) et `include_description` vaut `false` par défaut, avec un filtre `fields` optionnel pour garder la fenêtre de contexte de Claude propre.\n\n**Forfaits simples pour les particuliers, sans calcul de crédits et sans engagement annuel**\n\n| Forfait | Prix | Appels par mois | Conditions |\n|---|---|---|---|\n| Gratuit | 0 $/mois | 50 appels | Aucune carte bancaire requise |\n| Individual | 5 $/mois | 500 appels | 1 appel d'outil = 1 appel, résiliable à tout moment |\n| Power | 9 $/mois | 2 000 appels | 1 appel d'outil = 1 appel, résiliable à tout moment |\n\n**Comparaison**\n\n- Face à `ats-jobs` (12 à 39 $/mois, index ATS pour recruteurs) : `ats-jobs` indexe les portails ATS d'entreprises pour les recruteurs, tandis que Job Search MCP cible les particuliers en recherche d'emploi (0/5/9 $) et vérifie les conditions de télétravail par pays sur 7 plateformes ainsi que sur Arbeitsagentur.\n- Face à `jobs-data-intelligence` (9 à 29 $/mois, 18 outils B2B/ATS) : `jobs-data-intelligence` vise le recrutement B2B et les pipelines multi-ATS, tandis que Job Search MCP garde un flux ciblé de 4 outils pour la recherche personnelle via `remote-jobs-aggregator` et `arbeitsagentur-jobs-scraper`.\n- Face à `livejobsearch` (9 $/mois, 2 outils) : Job Search MCP commence à 5 $/mois, ajoute des contrôles explicites `eligible_from` et `eligibility_evidence`, écarte les liens de page d'accueil et gère proprement les replis 404 des détails Arbeitsagentur.\n\n**FAQ**\n\n**Comment filtrer les emplois à distance par pays dans Claude ?** Appelez `search_remote_jobs` avec `eligible_from` défini sur un nom de pays ou un code ISO-2 (par exemple `[\"DE\"]`, `[\"IN\"]` ou `[\"Europe\"]`) et activez `exclude_hybrid: true`. Chaque emploi renvoyé contient `remote_scope`, `eligible_locations` et la citation exacte `eligibility_evidence` de l'annonce.\n\n**Puis-je rechercher des offres Arbeitsagentur avec Ausbildung, Minijob et Homeoffice ?** Oui. Appelez `search_german_jobs` avec `offer_type: \"4\"` pour Ausbildung ou les études en alternance, ou `work_schedules: [\"ho\"]` pour Homeoffice et `[\"mj\"]` pour Minijob, puis passez n'importe quelle `reference` à `get_german_job_details`.\n\n**Quelle est la différence avec les serveurs ATS pour recruteurs comme ats-jobs ou jobs-data-intelligence ?** Les serveurs pour recruteurs coûtent 9 à 39 $/mois et se concentrent sur les portails ATS d'entreprises. Job Search MCP cible les particuliers (0/5/9 $) et combine 7 plateformes distantes vérifiées par pays avec Arbeitsagentur dans 4 outils compacts.\n\n**Combien d'emplois sont renvoyés par appel et à quel point les données sont-elles fraîches ?** Chaque recherche renvoie 15 emplois par défaut (jusqu'à 30 maximum) et compte exactement comme 1 appel, sans calcul de crédits et sans engagement annuel. Chaque appel interroge les plateformes en direct plutôt qu'une copie mensuelle obsolète.",
+  "faq": [
+    {
+      "question": "Comment filtrer les emplois à distance par pays dans Claude ?",
+      "answer": "Appelez `search_remote_jobs` avec `eligible_from` défini sur un nom de pays ou un code ISO-2 (par exemple `[\"DE\"]`, `[\"IN\"]` ou `[\"Europe\"]`) et activez `exclude_hybrid: true`. Chaque emploi renvoyé contient `remote_scope`, `eligible_locations` et la citation exacte `eligibility_evidence` de l'annonce."
+    },
+    {
+      "question": "Puis-je rechercher des offres Arbeitsagentur avec Ausbildung, Minijob et Homeoffice ?",
+      "answer": "Oui. Appelez `search_german_jobs` avec `offer_type: \"4\"` pour Ausbildung ou les études en alternance, ou `work_schedules: [\"ho\"]` pour Homeoffice et `[\"mj\"]` pour Minijob, puis passez n'importe quelle `reference` à `get_german_job_details`."
+    },
+    {
+      "question": "Quelle est la différence avec les serveurs ATS pour recruteurs comme ats-jobs ou jobs-data-intelligence ?",
+      "answer": "Les serveurs pour recruteurs coûtent 9 à 39 $/mois et se concentrent sur les portails ATS d'entreprises. Job Search MCP cible les particuliers (0/5/9 $) et combine 7 plateformes distantes vérifiées par pays avec Arbeitsagentur dans 4 outils compacts."
+    },
+    {
+      "question": "Combien d'emplois sont renvoyés par appel et à quel point les données sont-elles fraîches ?",
+      "answer": "Chaque recherche renvoie 15 emplois par défaut (jusqu'à 30 maximum) et compte exactement comme 1 appel, sans calcul de crédits et sans engagement annuel. Chaque appel interroge les plateformes en direct plutôt qu'une copie mensuelle obsolète."
+    }
+  ],
+  "links": {
+    "listing": "https://mcpize.com/mcp/job-search-remote-german-jobs?utm_source=localization&utm_medium=listing&utm_campaign=i18n_job_search_mcp&utm_content=fr",
+    "gateway": "https://job-search-remote-german-jobs.mcpize.run/mcp",
+    "health": "https://job-search-mcp.45-81-7-108.nip.io/health",
+    "starter_repo": "https://github.com/benthepythondev00/job-search-mcp-starter"
+  }
+}
